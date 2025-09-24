@@ -13,7 +13,7 @@ import MenuIcon from '@mui/icons-material/Menu';
 import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
-import { Outlet } from 'react-router';
+import { Link, Outlet } from 'react-router';
 
 interface Props {
     /**
@@ -24,7 +24,7 @@ interface Props {
 }
 
 const drawerWidth = 240;
-const navItems = ['Home', 'About', 'Contact'];
+const navItems = ['Contact', 'Login'];
 
 export default function AppLayout(props: Props) {
     const { window } = props;
@@ -37,7 +37,7 @@ export default function AppLayout(props: Props) {
     const drawer = (
         <Box onClick={handleDrawerToggle} sx={{ textAlign: 'center' }}>
             <Typography variant="h6" sx={{ my: 2 }}>
-                MUI
+                <Link to="/" style={{ color: "black", textDecoration: "none", }}>Frontend Master</Link>
             </Typography>
             <Divider />
             <List>
@@ -73,13 +73,11 @@ export default function AppLayout(props: Props) {
                         component="div"
                         sx={{ flexGrow: 1, display: { xs: 'none', sm: 'block' } }}
                     >
-                        MUI
+                        <Link to="/" style={{ color: "white", textDecoration: "none" }}>Frontend Master</Link>
                     </Typography>
                     <Box sx={{ display: { xs: 'none', sm: 'block' } }}>
                         {navItems.map((item) => (
-                            <Button key={item} sx={{ color: '#fff' }}>
-                                {item}
-                            </Button>
+                            <Link key={item} to={item} style={{ color: "white", textDecoration: "none", margin: "0 10px" }}  >{item}</Link>
                         ))}
                     </Box>
                 </Toolbar>
