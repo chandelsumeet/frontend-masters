@@ -14,6 +14,7 @@ import Toolbar from '@mui/material/Toolbar';
 import Typography from '@mui/material/Typography';
 import Button from '@mui/material/Button';
 import { Link, Outlet } from 'react-router';
+import "./style.scss"
 
 interface Props {
     /**
@@ -37,7 +38,7 @@ export default function AppLayout(props: Props) {
     const drawer = (
         <Box onClick={handleDrawerToggle} sx={{ textAlign: 'center' }}>
             <Typography variant="h6" sx={{ my: 2 }}>
-                <Link to="/" style={{ color: "black", textDecoration: "none", }}>Frontend Master</Link>
+                <Link to="/" style={{ color: "black", textDecoration: "none", }}><div>Frontend Master</div></Link>
             </Typography>
             <Divider />
             <List>
@@ -73,11 +74,11 @@ export default function AppLayout(props: Props) {
                         component="div"
                         sx={{ flexGrow: 1, display: { xs: 'none', sm: 'block' } }}
                     >
-                        <Link to="/" style={{ color: "white", textDecoration: "none" }}>Frontend Master</Link>
+                        <Link to="/" style={{ color: "white", textDecoration: "none" }}><div>Frontend Master</div></Link>
                     </Typography>
                     <Box sx={{ display: { xs: 'none', sm: 'block' } }}>
                         {navItems.map((item) => (
-                            <Link key={item} to={item} style={{ color: "white", textDecoration: "none", margin: "0 10px" }}  >{item}</Link>
+                            <Link key={item} to={item} style={{ color: "white", textDecoration: "none", margin: "0 10px" }}  ><span>{item}</span></Link>
                         ))}
                     </Box>
                 </Toolbar>

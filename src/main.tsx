@@ -2,10 +2,10 @@ import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
 import { createBrowserRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
-import './index.css'
+import './index.scss'
+import './styles/variables.scss'
 import Home from './features/home/Home.tsx';
 import Contact from './features/contact/Contact.tsx';
-import Navbar from './layout/AppLayout.tsx';
 import AppLayout from './layout/AppLayout.tsx';
 import Admin from './features/admin/Admin.tsx';
 
